@@ -4,13 +4,15 @@ Vite + React + TypeScript static web application ready for GitHub -> Hostinger d
 
 ## Deploying to Hostinger via GitHub
 
-### Option 1: Hostinger Web App / Node.js GitHub Integration (hPanel)
-1. Push this repository to GitHub (`main` branch).
-2. In Hostinger **hPanel** -> **Websites** -> **Add Website** -> **Node.js Web App** (or **Deploy from GitHub**).
-3. Connect your GitHub repository and select:
+### Option 1: Hostinger Web App / Node.js Hosting (hPanel)
+1. Push this repository to GitHub (`main` branch) or upload the repository ZIP.
+2. In Hostinger **hPanel** -> **Websites** -> **Add Website** -> **Node.js Web App** (or **Deploy from GitHub**):
+   - **Framework preset:** `Express` (or `Vite` for static output `dist`)
+   - **Node version:** `20.x`
+   - **Runtime:** `Node.js`
    - **Build command:** `npm run build`
-   - **Output directory / Start command:** `dist` (or `npm start` if Node runtime is required)
-   - **Node version:** `20`
+   - **Package manager:** `npm`
+   - **Entry file:** `server.js` (serves the built `dist/` folder)
 
 ### Option 2: Hostinger Shared / Cloud Hosting (`public_html`) via GitHub Actions FTP
 1. Push this repository to GitHub (`main` branch).
