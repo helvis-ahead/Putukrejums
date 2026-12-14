@@ -10,7 +10,7 @@ Vite + React + TypeScript static web application ready for GitHub -> Hostinger d
 3. Connect your GitHub repository and select:
    - **Build command:** `npm run build`
    - **Output directory / Start command:** `dist` (or `npm start` if Node runtime is required)
-   - **Node version:** `22` (or `>= 18`)
+   - **Node version:** `20`
 
 ### Option 2: Hostinger Shared / Cloud Hosting (`public_html`) via GitHub Actions FTP
 1. Push this repository to GitHub (`main` branch).
