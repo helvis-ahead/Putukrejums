@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+
+  /* 1. Primārais teksts (Deep Dark Slate for crisp contrast) */
+  --color-brand-dark: #262632;
+  --color-brand-dark-hover: #1A1A23;
+  --color-brand-dark-soft: #4A4658;
+
+  /* Typography scale (+1px across all sizes without altering layout spacing) */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.3125rem;
+  --text-2xl: 1.5625rem;
+  --text-3xl: 1.9375rem;
+  --text-4xl: 2.3125rem;
+  --text-5xl: 3.0625rem;
+  --text-6xl: 3.8125rem;
+
+  /* Slightly bolder typography weights for improved legibility */
+  --font-weight-normal: 500;
+  --font-weight-medium: 600;
+  --font-weight-semibold: 700;
+  --font-weight-bold: 700;
+
+  /* 6. Fona krāsa (baltā) - #FFFFFF */
+  --color-brand-white: #FFFFFF;
+  --color-brand-bg: #FFFFFF;
+  --color-brand-card: #FFFFFF;
+
+  /* 2. Akcenta krāsa (pogas, ikonas) - #B6A8CC */
+  --color-brand-primary: #B6A8CC;
+  --color-brand-primary-hover: #9F8EBA;
+  --color-brand-primary-soft: #F7F4FA;
+
+  /* Exact Brand Style Guide Palette */
+  --color-brand-lilac: #B6A8CC;
+  --color-brand-lilac-medium: #B6A8CC;
+  --color-brand-lilac-hover: #9F8EBA;
+  --color-brand-lilac-dark: #725F92;
+  --color-brand-lilac-light: #CEC1DF;   /* 3. Papildu akcenta krāsa */
+  --color-brand-lilac-soft: #F7F4FA;    /* 4. Fona krāsa (gaišā) */
+  --color-brand-blush: #F8F4F6;         /* 5. Sekundārais fons */
+  --color-brand-lilac-badge: #F7F4FA;
+  --color-brand-lilac-border: #DDD3E8;
+
+  /* Delicate editorial borders */
+  --color-brand-border: #ECE6F2;
+
+  /* Token aliases mapped strictly to the new lilac & blush palette */
+  --color-brand-pink: #725F92;
+  --color-brand-pink-dark: #262632;
+  --color-brand-pink-hover: #9F8EBA;
+  --color-brand-pink-light: #CEC1DF;
+  --color-brand-pink-badge: #F8F4F6;
+  --color-brand-pink-soft: #F8F4F6;
+  --color-brand-pink-card: #FFFFFF;
+  --color-brand-pink-border: #DDD3E8;
+
+  --color-brand-orange: #B6A8CC;
+  --color-brand-orange-hover: #9F8EBA;
+  --color-brand-orange-dark: #725F92;
+  --color-brand-orange-light: #CEC1DF;
+  --color-brand-orange-badge: #F7F4FA;
+  --color-brand-orange-soft: #F7F4FA;
+  --color-brand-orange-border: #DDD3E8;
+
+  --color-brand-purple: #B6A8CC;
+  --color-brand-purple-dark: #725F92;
+  --color-brand-purple-light: #CEC1DF;
+  --color-brand-purple-soft: #F7F4FA;
+
+  --color-brand-yellow: #CEC1DF;
+  --color-brand-yellow-soft: #F8F4F6;
+  --color-brand-cream: #FFFFFF;
+  --color-brand-cream-dark: #ECE6F2;
+  --color-brand-caramel: #B6A8CC;
+  --color-brand-caramel-dark: #9F8EBA;
+  --color-brand-charcoal: #262632;
+  --color-brand-brown-accent: #725F92;
+  --color-brand-gray-brown: #ECE6F2;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-brand-bg);
+    color: var(--color-brand-dark);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 500;
+    font-style: normal;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6, p, span, a, button, input, textarea, div {
+    font-style: normal;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+
+  .font-display {
+    font-family: var(--font-display) !important;
+    font-style: normal !important;
+  }
+
+  .italic {
+    font-style: normal !important;
+  }
+}
+
+/* Custom scrollbar matching Light Lilac (#CEC1DF) & Medium Lilac (#B6A8CC) */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F4FA;
+}
+::-webkit-scrollbar-thumb {
+  background: #CEC1DF;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B6A8CC;
+}

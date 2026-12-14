@@ -1,11 +1,40 @@
-<div align="center">
+# Putukrējums — Web Application
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Vite + React + TypeScript static web application ready for GitHub -> Hostinger deployment.
 
-  <h1>Built with AI Studio</h2>
+## Deploying to Hostinger via GitHub
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+### Option 1: Hostinger Web App / Node.js GitHub Integration (hPanel)
+1. Push this repository to GitHub (`main` branch).
+2. In Hostinger **hPanel** -> **Websites** -> **Add Website** -> **Node.js Web App** (or **Deploy from GitHub**).
+3. Connect your GitHub repository and select:
+   - **Build command:** `npm run build`
+   - **Output directory / Start command:** `dist` (or `npm start` if Node runtime is required)
+   - **Node version:** `22` (or `>= 18`)
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+### Option 2: Hostinger Shared / Cloud Hosting (`public_html`) via GitHub Actions FTP
+1. Push this repository to GitHub (`main` branch).
+2. In Hostinger **hPanel** -> **Files** -> **FTP Accounts**, copy your FTP host, username, and password (or create an FTP account pointing directly to `public_html`).
+3. In your GitHub repository go to **Settings -> Secrets and variables -> Actions**:
+   - Add **Repository secrets**:
+     - `FTP_SERVER` (e.g. `ftp.yourdomain.com` or Hostinger IP)
+     - `FTP_USERNAME` (your Hostinger FTP username)
+     - `FTP_PASSWORD` (your Hostinger FTP password)
+   - Optional **Repository variable**:
+     - `FTP_SERVER_DIR` (defaults to `./`; set to `/public_html/` if your FTP root is the home folder instead of `public_html`)
+4. Every push to `main` will automatically build `dist/` (including `.htaccess` for Apache/LiteSpeed routing & caching) and upload it to Hostinger.
 
-</div>
+## Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+## Production Build Check
+
+```bash
+npm run lint
+npm run build
+npm run preview
+```
